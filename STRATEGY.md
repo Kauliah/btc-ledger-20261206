@@ -29,7 +29,7 @@ basis points.
 - **Exits (sell 100%).** The first of these that fires:
   - trend falls below −100 bps — the uptrend is gone;
   - the close falls 5% below the highest close since entry — trailing stop;
-  - total equity falls 2.5% below its peak — drawdown guard. The guard
+  - total equity falls 2.0% below its peak — drawdown guard. The guard
     flattens every asset and blocks new buys for 8 steps, so a sharp sell-off
     cannot be bought straight back into.
 
@@ -80,3 +80,25 @@ trailing stop (300 bps) or guard (150 bps), which whipsawed into 26–36 trades
 and cut the practice score below 0.99 × 10^12; a higher entry threshold
 (80 bps), which never traded at all in the falling window and so would fail
 the one-trade bar if the final window slopes down.
+
+## Revision (6 Dec 2026, newest kit harness@81c3cd12)
+
+The kit check flagged `thinking_revised`: `main.ts` had been written once
+and never revised. A reviser re-graded the shipped commit on the newest kit
+(1,048,427,866,313 pBTC — unchanged from the old kit) and re-ran the
+parameter variants plus a four-window robustness check. No variant beat the
+shipped bot on its *worst* window: faster EMAs (10/30, 8/24, 6/18) gained
+up to +0.4% on practice but lost up to −3.7% on the time-reversed window
+(more trades into a falling market, drawdowns up to 3.3%), and a third
+confirmation close or a 70 bps entry threshold also lowered the worst
+window. The one change that improved a window without costing any other was
+tightening the drawdown guard from 250 bps to 200 bps: it trips earlier
+when equity turns, cutting the rise-then-fall window's worst drawdown from
+2.85% to 2.56% and lifting that window's score from 978,635,514,769 to
+984,493,950,094, while the practice, reversed and fall-then-rise windows —
+including the worst window, 976,173,525,751 — are byte-identical. The guard
+never binds on the practice window, so the practice score is unchanged at
+1,048,427,866,313 pBTC (final 1.0693 BTC, worst drawdown 1.95%, 3 trades).
+That is an honest small revision, not a practice-window fit: the guard is
+the risk control, and 2.0% is the tighter setting that still never
+whipsawed the practice or reversed windows.

@@ -22,7 +22,7 @@
 //   - While it holds an asset it sells everything (100%) on the first of:
 //     the trend falling below -100 bps (the uptrend is gone), the close
 //     falling 5% below the highest close since entry (trailing stop), or
-//     total equity falling 2.5% below its peak (drawdown guard). The guard
+//     total equity falling 2.0% below its peak (drawdown guard). The guard
 //     flattens every asset and then blocks new buys for 8 steps, so a sharp
 //     sell-off cannot be bought straight back into.
 //   - It never pyramids: one position per asset, bought once, sold once.
@@ -60,7 +60,7 @@ const ENTRY_BPS = 60; // trend must exceed this, in basis points, to buy
 const CONFIRM = 2; // consecutive closes above ENTRY_BPS before buying
 const EXIT_BPS = -100; // trend below this sells the whole position
 const TRAIL_BPS = 500; // sell when the close is this far below its peak since entry
-const GUARD_BPS = 250; // sell everything when equity is this far below its peak
+const GUARD_BPS = 200; // sell everything when equity is this far below its peak
 const COOLDOWN_STEPS = 8; // no new buys for this many steps after a guard flatten
 const BUY_PCT = 33; // percent of total holdings spent on each entry
 const SELL_PCT = 100;
